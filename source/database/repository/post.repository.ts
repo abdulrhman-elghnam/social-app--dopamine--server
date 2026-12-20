@@ -21,11 +21,7 @@ export class PostRepository extends DatabaseRepository<IPost> {
   async findActiveById(postId: Types.ObjectId): Promise<HPostDocument | null> {
     return this.findOne({ filter: { _id: postId, ...ACTIVE } });
   }
-
-  /**
-   * Non-deleted post the viewer may see, or null: never when either side blocked the other;
-   * otherwise the author, any public post, or a follower for followers-only posts.
-   */
+  
   async findVisibleById(postId: Types.ObjectId, viewerId: Types.ObjectId): Promise<HPostDocument | null> {
     const post = await this.findActiveById(postId);
     if (!post) return null;

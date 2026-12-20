@@ -1,0 +1,110 @@
+2. REST API Routes
+I'd organize the API into these modules.
+Authentication & Users
+Method	Endpoint	Description
+POST	/auth/register	Register
+POST	/auth/login	Login
+POST	/auth/logout	Logout
+POST	/auth/refresh	Refresh token
+GET	/users/me	Current user
+PATCH	/users/me	Update profile
+GET	/users/:userId	Get profile
+GET	/users/:userId/followers	Followers
+GET	/users/:userId/following	Following
+GET	/users/search	Search users
+POST	/users/:userId/block	Block user
+DELETE	/users/:userId/block	Unblock user
+
+Posts
+Method	Endpoint	Description
+POST	/posts	Create post
+GET	/posts	Get feed
+GET	/posts/:postId	Get post
+PATCH	/posts/:postId	Update post
+DELETE	/posts/:postId	Delete post
+POST	/posts/:postId/like	Like post
+DELETE	/posts/:postId/like	Unlike post
+POST	/posts/:postId/save	Save post
+DELETE	/posts/:postId/save	Unsave post
+POST	/posts/:postId/share	Share post
+
+Comments
+Method	Endpoint	Description
+POST	/posts/:postId/comments	Create comment
+GET	/posts/:postId/comments	Get comments
+PATCH	/comments/:commentId	Edit comment
+DELETE	/comments/:commentId	Delete comment
+POST	/comments/:commentId/like	Like comment
+DELETE	/comments/:commentId/like	Unlike comment
+GET	/comments/:commentId/replies	Get replies
+
+Social Relationships
+Method	Endpoint	Description
+POST	/follow-requests/:userId	Send request
+PATCH	/follow-requests/:requestId/accept	Accept request
+PATCH	/follow-requests/:requestId/reject	Reject request
+DELETE	/follow-requests/:requestId	Cancel request
+GET	/follow-requests/received	Received requests
+GET	/follow-requests/sent	Sent requests
+DELETE	/users/:userId/follow	Unfollow
+
+Notifications
+Method	Endpoint	Description
+GET	/notifications	Get notifications
+PATCH	/notifications/:id/read	Mark as read
+PATCH	/notifications/read-all	Mark all as read
+DELETE	/notifications/:id	Delete notification
+
+Messaging
+Method	Endpoint	Description
+GET	/conversations	Get conversations
+POST	/conversations	Create conversation
+GET	/conversations/:id	Get conversation
+PATCH	/conversations/:id	Update group
+GET	/conversations/:id/messages	Get messages
+PATCH	/conversations/:id/mute	Mute conversation
+PATCH	/conversations/:id/read	Update last read message
+
+Reports
+Method	Endpoint	Description
+POST	/reports	Create report
+GET	/reports	Admin: get reports
+GET	/reports/:id	Get report
+PATCH	/reports/:id/review	Review report
+
+Socket Events
+
+Messaging
+Event	Direction	Purpose
+conversation:join	Client → Server	Join conversation room
+conversation:leave	Client → Server	Leave room
+message:send	Client → Server	Send message
+message:new	Server → Client	New message
+message:delivered	Server → Client	Delivery confirmation
+message:read	Client → Server	Mark messages as read
+message:read:update	Server → Client	Notify read status
+message:edit	Client → Server	Edit message
+message:edited	Server → Client	Message edited
+message:delete	Client → Server	Delete message
+message:deleted	Server → Client	Message deleted
+typing:start	Client → Server	Start typing
+typing:stop	Client → Server	Stop typing
+typing:update	Server → Client	Broadcast typing status
+
+Presence
+Event	Direction	Purpose
+presence:online	Server → Client	User online
+presence:offline	Server → Client	User offline
+presence:update	Server → Client	Presence changed
+
+Notifications
+Event	Direction	Purpose
+notification:new	Server → Client	New notification
+notification:read	Client → Server	Mark notification read
+notification:read:update	Server → Client	Notification read update
+
+4. Socket.IO Room Design
+I recommend two room naming conventions:
+Room	Example	Purpose
+User room	user:USER_ID	Personal notifications and presence
+Conversation room	conversation:CONVERSATION_ID	Real-time messaging

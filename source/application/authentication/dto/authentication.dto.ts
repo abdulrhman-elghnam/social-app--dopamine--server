@@ -113,14 +113,13 @@ export class RefreshTokenDTO {
 }
 export type RefreshTokenBody = z.infer<ReturnType<typeof RefreshTokenDTO.schema>['body']>;
 
-/** POST /auth/logout — this device by default; `ALL` signs out every session. */
+
 export class LogoutDTO {
   static schema = (language: ApiLanguage) => {
     const t = translator(language);
     return {
       body: z.strictObject({
         type: z.enum(LogoutTypeEnum, { message: t(257) }).default(LogoutTypeEnum.SINGLE),
-        /** Revoked too on a single-device logout, so the session can't be refreshed back. */
         refreshToken: z
           .string({ message: t(312) })
           .trim()

@@ -25,7 +25,6 @@ import {
   type UpdateGroupBody,
 } from './dto/conversation.dto.js';
 
-/** Mounted at `/conversations`. Sending/editing/deleting messages happens over Socket.IO. */
 class ConversationController {
   public readonly route: RouterType = Router({ caseSensitive: true, strict: true });
 
